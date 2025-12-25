@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>three-js-project-1</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+      *{
+        /* color: #1d1d1d; */
+        font-family: 'Geist', sans-serif;
+      }
+      ::-webkit-scrollbar{
+        width: 0;
+      }
+      html,
+body {
+  height: 100%;
+}
+
+body {
+  position: relative;
+  background-color: #111;
+  font-family: 'helvetica neue', sans-serif;
+}
+.page1{
+  width: 100%;
+  height: 100svh;
+  position: relative;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+.head {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 2vw 2.5vw;
+  z-index: 1000;
+}
+
+.head > div {
+  display: flex;
+}
+
+.head a {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  
+  overflow: hidden;
+}
+
+.head a div,
+.head a:after {
+  transition: transform .85s cubic-bezier(0.190, 1.000, 0.220, 1.000);
+}
+
+.head a:after {
+  content: attr(data-txt);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: pink;
+}
+
+.head a:nth-child(2) {
+  margin-left: 2vw;
+}
+
+.head a:hover div,
+.head a:hover:after {
+  transform: translateY(-100%);
+}
+
+.dom-gl {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.slider {
+  position: relative;
+  padding: 0 22.5vw;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  user-select: none;
+  /* cursor: grab; */
+  z-index: 2;
+}
+
+.slider__inner {
+  display: flex;
+  position: relative;
+}
+
+.slide {
+  overflow: hidden;
+}
+
+.slide:first-child {
+  position: relative;
+}
+
+.slide:not(:first-child) {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.slide__inner {
+  position: relative;
+  overflow: hidden;
+  width: 55vw;
+  padding-top: 56.5%;
+}
+
+.slide img {
+  /* display: none; */
+  
+    height: 100%;
+    width: 140%;
+    position: absolute;
+    top: 0;
+    left: -20%;
+    object-fit: cover;
+    will-change: transform;
+   
+}
+
+.titles {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1000;
+  mix-blend-mode: difference;
+}
+
+.titles__list {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.titles__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6vw;
+  font-weight: bold;
+  letter-spacing: -0.1vw;
+  color: #fff;
+}
+
+.titles__title--proxy {
+  visibility: hidden;
+}
+
+.progress {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0.25rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.progress__line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background-color: #fff;
+}
+
+.progress__line:nth-child(2) {
+  transform-origin: right;
+}
+#canvas{
+  position: absolute;
+  z-index: 1;
+
+}
+img{
+  opacity: 0;
+}
+      
+a{
+  opacity: 0;
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  </head>
+  <body>
+   <header class="head">
+    <canvas id="canvas"></canvas>
+  <a href="https://codepen.io/ReGGae/live/povjKxV" target="_blank" data-txt="fullscreen is best">
+    <div>fullscreen is best</div>
+  </a>
+  <div>
+    <a href="https://twitter.com/Jesper_Landberg" target="_blank" data-txt="about">
+      <div>about</div>
+    </a>
+    <a href="https://twitter.com/Jesper_Landberg" target="_blank" data-txt="contact">                     <div>contact</div>
+    </a>
+  </div>
+</header>
+
+<div class="slider | js-drag-area">
+  <div class="slider__inner | js-slider">
+    <div class="slide | js-slide">
+      <div class="slide__inner | js-slide__inner">
+         <img class="js-slide__img" src="http://s3-us-west-2.amazonaws.com/s.cdpn.io/58281/tex1.jpg" alt="" crossorigin="anonymous" draggable="false">
+      </div>
+    </div>
+    <div class="slide | js-slide" style="left: 120%;">
+      <div class="slide__inner | js-slide__inner">
+         <img class="js-slide__img" src="https://plus.unsplash.com/premium_photo-1661878091370-4ccb8763756a?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" crossorigin="anonymous" draggable="false">
+      </div>
+    </div>
+    <div class="slide | js-slide" style="left: 240%;">
+      <div class="slide__inner | js-slide__inner">
+         <img class="js-slide__img" src="https://plus.unsplash.com/premium_photo-1661964177687-57387c2cbd14?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" crossorigin="anonymous" draggable="false">
+      </div>
+    </div>
+    <div class="slide | js-slide" style="left: 360%;">
+      <div class="slide__inner | js-slide__inner">
+         <img class="js-slide__img" src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" crossorigin="anonymous" draggable="false">
+      </div>
+    </div>
+    <div class="slide | js-slide" style="left: 480%;">
+      <div class="slide__inner | js-slide__inner">
+         <img class="js-slide__img" src="https://images.unsplash.com/photo-1480796927426-f609979314bd?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt=""crossorigin="anonymous"  draggable="false">
+      </div>
+    </div>
+    <div class="slide | js-slide" style="left: 600%;">
+      <div class="slide__inner | js-slide__inner">
+         <img class="js-slide__img" src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?q=80&w=536&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" crossorigin="anonymous" draggable="false">
+      </div>
+    </div>
+    <div class="slide | js-slide" style="left: 720%;">
+      <div class="slide__inner | js-slide__inner">
+         <img class="js-slide__img" src="https://plus.unsplash.com/premium_photo-1666700698920-d2d2bba589f8?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" crossorigin="anonymous" draggable="false">
+      </div>
+    </div>
+    <div class="slide | js-slide" style="left: 840%;">
+      <div class="slide__inner | js-slide__inner">
+         <img class="js-slide__img" src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" crossorigin="anonymous" draggable="false">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="titles">
+  <div class="titles__title titles__title--proxy">Lorem ipsum</div>
+  <div class="titles__list | js-titles">
+    <div class="titles__title | js-title">Mount Fuji</div>
+    <div class="titles__title | js-title">Arashiyama</div>
+    <div class="titles__title | js-title">Kyoto</div>
+    <div class="titles__title | js-title">Nara</div>
+    <div class="titles__title | js-title">Hakone</div>
+    <div class="titles__title | js-title">Shirakawa</div>
+    <div class="titles__title | js-title">Itsukushima</div>
+    <div class="titles__title | js-title">Kamakura</div>
+    <div class="titles__title | js-title">Hokkaido</div>
+  </div>
+</div>
+<div class="page1">
+  
+</div>
+<div class="progress">
+  <div class="progress__line | js-progress-line"></div>
+  <div class="progress__line | js-progress-line-2"></div>
+</div>
+    <script type="module" src="/src/main.js"></script>
+    <script src="https://unpkg.com/lenis@1.3.16/dist/lenis.min.js"></script> 
+    <script>
+      
+// Initialize Lenis
+const lenis = new Lenis({
+  autoRaf: true,
+});
+
+// Listen for the scroll event and log the event data
+lenis.on('scroll', (e) => {
+  // console.log(e);
+});
+    </script>
+  </body>
+</html>
